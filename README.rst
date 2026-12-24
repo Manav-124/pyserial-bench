@@ -50,3 +50,22 @@ conda builds are available for linux, mac and windows.
 .. |docs| image:: https://readthedocs.org/projects/pyserial/badge/?version=latest
    :target: https://pyserial.readthedocs.io/
    :alt: Documentation
+
+
+Portfolio fork: serial bench diagnostics
+----------------------------------------
+This is a personal fork of upstream pySerial, not the official distribution.
+All upstream authorship, documentation, and BSD-3-Clause licensing remain intact.
+The AI-assisted addition is a bounded binary loopback diagnostic and its tests.
+
+From the repository root::
+
+    python3 -m examples.bench_loopback --rounds 5 --size 64
+    python3 -m unittest discover -s test -p test_bench_loopback.py -v
+
+The default loop:// backend exercises pySerial without hardware. The diagnostic
+checks exact byte equality, detects short writes/reads, reports per-round elapsed
+time in JSON, and stops on the first failed transaction. For a physical test port,
+use --port only after confirming a dedicated loopback fixture and compatible
+electrical levels; the program sends binary data. No physical hardware was used
+in the initial validation. This is a fork-only example, not an upstream merge.
